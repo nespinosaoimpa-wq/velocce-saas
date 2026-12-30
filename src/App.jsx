@@ -29,6 +29,7 @@ import { Sidebar } from './components/layout/Sidebar';
 import { Header } from './components/layout/Header';
 import { LockScreen } from './components/LockScreen';
 import { InvalidLinkScreen } from './components/InvalidLinkScreen';
+import { AnnualReport2026Modal } from './components/ui/AnnualReport2026Modal';
 import { currentCompanyId, rawSupabaseClient } from './lib/supabase';
 
 const PAGES = {
@@ -660,6 +661,12 @@ function App() {
             <PitScreensaver 
                 isOpen={isScreensaverOpen} 
                 onClose={() => setIsScreensaverOpen(false)} 
+            />
+
+            {/* Ventana Única de Balance Anual 2026 (Solo Gerencia / Admin de Piripi) */}
+            <AnnualReport2026Modal
+                user={user}
+                companyId={currentCompanyId}
             />
         </div>
     );
